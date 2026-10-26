@@ -53,3 +53,6 @@ desktop.ini
 
 # Instruções locais do Claude Code
 CLAUDE.local.md
+
+# Cópias de segurança criadas ao rodar a aplicação (RNF012)
+backups/
