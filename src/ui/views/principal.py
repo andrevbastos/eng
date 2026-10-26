@@ -41,6 +41,7 @@ class PrincipalView(ctk.CTkFrame):
         self.area_alerta = ctk.CTkFrame(self, fg_color="transparent", height=1)
         self.area_alerta.pack(fill="x")
         self.alerta = ctk.CTkFrame(self.area_alerta, fg_color=Colors.BG_HEADER, corner_radius=0)
+        self.aviso_backup = self._build_aviso_backup(app.servicos.aviso_backup)
         self.conteudo = ctk.CTkFrame(self, fg_color=Colors.BG_APP, corner_radius=0)
         self.conteudo.pack(fill="both", expand=True, padx=16, pady=12)
 
@@ -50,6 +51,22 @@ class PrincipalView(ctk.CTkFrame):
         # Salvar, editar ou excluir uma demanda atualiza a lista e, com ela, a contagem.
         self.abas["demandas"].ao_atualizar = self.atualizar_alerta
         self.mostrar_aba("demandas")
+
+    def _build_aviso_backup(self, mensagem: str | None) -> ctk.CTkFrame | None:
+        """RNF012: se a cópia do dia falhou, o sistema abre e avisa até ser fechado."""
+        if not mensagem:
+            return None
+        faixa = ctk.CTkFrame(self.area_alerta, fg_color=Colors.BG_HEADER, corner_radius=0)
+        faixa.pack(fill="x", side="bottom")
+        interno = ctk.CTkFrame(faixa, fg_color="transparent")
+        interno.pack(fill="x", padx=16, pady=6)
+        botao(interno, "Fechar", faixa.pack_forget, width=70, height=24, font=Fonts.SMALL).pack(side="right")
+        self.lbl_aviso_backup = ctk.CTkLabel(
+            interno, text=f"Cópia de segurança: {mensagem}", font=Fonts.SMALL, text_color=Colors.ERRO_FG,
+            anchor="w", justify="left", wraplength=1100,
+        )
+        self.lbl_aviso_backup.pack(side="left", fill="x", expand=True)
+        return faixa
 
     # --- Alerta de prazos (RS019, RF015) ------------------------------------------
 
@@ -69,8 +86,11 @@ class PrincipalView(ctk.CTkFrame):
         ctk.CTkLabel(interno, text="Prazos:", font=Fonts.BODY_BOLD, text_color=Colors.TEXT_MAIN).pack(side="left", padx=(0, 8))
         self.lbl_vencidas = badge_prazo(interno, "vencida", f"{contagem.vencidas} vencida(s)")
         self.lbl_proximas = badge_prazo(interno, "proxima", f"{contagem.proximas} vencendo em até 5 dias")
-        self.lbl_vencidas.pack(side="left", padx=(0, 6))
-        self.lbl_proximas.pack(side="left", padx=(0, 10))
+        # Só aparece a situação que existe.
+        if contagem.vencidas:
+            self.lbl_vencidas.pack(side="left", padx=(0, 6))
+        if contagem.proximas:
+            self.lbl_proximas.pack(side="left", padx=(0, 6))
         ctk.CTkLabel(interno, text="Demandas destacadas na lista com as mesmas cores.", font=Fonts.SMALL,
                      text_color=Colors.TEXT_MUTED).pack(side="left")
         botao(interno, "Fechar", self.fechar_alerta, width=70, height=24, font=Fonts.SMALL).pack(side="right")
