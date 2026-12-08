@@ -48,6 +48,24 @@ completa está em `requisitos.typ`; a relação entre requisitos, código e test
 - **Histórico:** cada criação, edição e exclusão fica registrada com data, hora e valor anterior,
   no fim do painel de detalhes.
 
+## Banco de exemplo (apresentação)
+
+`example/exemplo.db` traz dados fictícios para demonstrar o sistema: 12 demandas (vencidas,
+próximas do prazo, folgadas e concluídas), 10 pareceres de 2024 a 2026, subsídios, 8 tags,
+documentos anexados em `example/documentos/` (alguns com link do Drive) e histórico de
+alterações. Para usar, escolha **Abrir banco existente** (ou **Trocar banco...**) e selecione o
+arquivo.
+
+Os prazos e os anexos dependem do computador e do dia em que o banco foi gerado. Antes de
+apresentar, gere de novo no computador da apresentação:
+
+```bash
+uv run python example/gerar_exemplo.py
+```
+
+Assim, os prazos passam a contar a partir do dia em que o script rodar e **Abrir** encontra os
+documentos.
+
 ## Desenvolvimento
 
 Requisitos: Python 3.12+ e [uv](https://docs.astral.sh/uv/).

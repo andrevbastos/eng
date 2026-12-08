@@ -32,6 +32,8 @@ MANIFEST
 # Banco de Dados
 *.db
 *.sqlite3
+# Banco de exemplo para apresentação
+!example/exemplo.db
 
 # IDEs e Editores
 .vscode/
